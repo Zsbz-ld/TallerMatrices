@@ -188,8 +188,8 @@ int main(int argc, char const *argv[])
             }
 
             //Nota max y min por estudiante
-
-            for (int i = 0; i < contador; i++){
+            printf("---------------------Nota max y min por estudiante------------------------------\n");
+            for (int i = 0; i < contador; i++){ //Encontrar nota max y min por estudiante
                 float max = calificaciones[i][0];
                 float min = calificaciones[i][0];
 
@@ -202,21 +202,25 @@ int main(int argc, char const *argv[])
                         min = calificaciones[i][j];
                     } 
                 }
-                printf(" %s \n -Nota mas alta: %.2f \n -Nota mas baja: %.2f ", estudiantes[i], max, min );
+                printf(" %s \n -Nota mas alta: %.2f \n -Nota mas baja: %.2f \n", estudiantes[i], max, min ); //imprimir nota max y min por estudiante
             }
-            
 
+            printf("---------------------Nota max y min por asignatura------------------------------\n");
+            for (int i = 0; i < cont; i++){ //Encontrar nota max y min por materia
+                float maxM = calificaciones[0][i];
+                float minM = calificaciones[0][i];
 
-
-
-
-
-
-
-
-
-
-
+                for (int j = 1; j < contador; j++)
+                {
+                    if (calificaciones[j][i] > maxM) {
+                        maxM = calificaciones[j][i];
+                    } 
+                    if (calificaciones[j][i] < minM) {
+                        minM = calificaciones[j][i];
+                    } 
+                }
+                printf(" %s \n -Nota mas alta: %.2f \n -Nota mas baja: %.2f \n", asignaturas[i], maxM, minM ); //imprimir nota max y min por asignatura
+            }
 
 
 
