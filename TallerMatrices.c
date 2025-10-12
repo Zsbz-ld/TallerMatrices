@@ -18,6 +18,7 @@ int main(int argc, char const *argv[])
     int contador=0;
     int inicializador = 0;
     int inicializador2 = 0;
+    int c;
     do
     {
         printf("-----------------------MENU---------------------------------\n");
@@ -38,7 +39,7 @@ int main(int argc, char const *argv[])
         {
         case 1: // Ingresar Estudiantes
                 printf("Ingrese el nombre del estudiante %d: \n",contador + 1);
-                fflush(stdin);
+                while ((c = getchar()) != '\n' && c != EOF); //Usamos este metodo ya que fflush no esta definido por el estandar y no siempre es confiable ni portable
                 fgets(estudiantes[contador],20,stdin);
                 int len = strlen(estudiantes[contador]) - 1;
                 estudiantes[contador][len]='\0';
@@ -49,7 +50,7 @@ int main(int argc, char const *argv[])
         
         case 2: // Ingresar Asignatura
                 printf("Ingrese el nombre de la asignatura %d: \n",cont + 1);
-                fflush(stdin);
+                while ((c = getchar()) != '\n' && c != EOF);
                 fgets(asignaturas[cont],20,stdin);
                 int lan = strlen(asignaturas[cont]) - 1;
                 asignaturas[cont][lan]='\0';
