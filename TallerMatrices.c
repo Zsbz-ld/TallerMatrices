@@ -20,6 +20,9 @@ int main(int argc, char const *argv[])
     int inicializador = 0; //Nos ayuda a saber si ya se ingresaron estudiantes
     int inicializador2 = 0; //Nos ayuda a saber si ya se ingresaron materias
     int c; //Se guardara el valor que tenga getchar()
+    
+    int posMax = 0;
+    int posMin = 0;
     do
     {
         printf("-----------------------MENU---------------------------------\n");
@@ -192,40 +195,49 @@ int main(int argc, char const *argv[])
             for (int i = 0; i < contador; i++){ //Encontrar nota max y min por estudiante
                 float max = calificaciones[i][0];
                 float min = calificaciones[i][0];
+                int posMax = 0;  
+                int posMin = 0;
 
                 for (int j = 1; j < cont; j++)
                 {
                     if (calificaciones[i][j] > max) {
                         max = calificaciones[i][j];
+                        posMax = j;
                     } 
                     if (calificaciones[i][j] < min) {
                         min = calificaciones[i][j];
+                        posMin = j;
                     } 
                 }
-                printf(" %s \n -Nota mas alta: %.2f \n -Nota mas baja: %.2f \n", estudiantes[i], max, min ); //imprimir nota max y min por estudiante
+                printf("Estudiante: %s \n", estudiantes[i]);
+                printf("-Nota mas alta: %.2f (%s) \n", max, asignaturas[posMax]);
+                printf("-Nota mas baja: %.2f (%s) \n", min, asignaturas[posMin]);
             }
 
             printf("---------------------Nota max y min por asignatura------------------------------\n");
             for (int i = 0; i < cont; i++){ //Encontrar nota max y min por materia
                 float maxM = calificaciones[0][i];
                 float minM = calificaciones[0][i];
+                int posMax = 0;  
+                int posMin = 0;
 
                 for (int j = 1; j < contador; j++)
                 {
                     if (calificaciones[j][i] > maxM) {
                         maxM = calificaciones[j][i];
+                        posMax = j;
                     } 
                     if (calificaciones[j][i] < minM) {
                         minM = calificaciones[j][i];
+                        posMin = j;
                     } 
                 }
-                printf(" %s \n -Nota mas alta: %.2f \n -Nota mas baja: %.2f \n", asignaturas[i], maxM, minM ); //imprimir nota max y min por asignatura
-            }
 
+                printf("Asignatura: %s \n", asignaturas[i]);
+                printf("- Nota mas alta: %.2f (%s) \n", maxM, estudiantes[posMax]);
+                printf("- Nota mas baja: %.2f (%s) \n", minM, estudiantes[posMin]);
+              }
 
-
-
-                
             break; //fIN del caso 6
         
         case 7: //El numero de estudiantes aprobados y reprobados por asignatura
@@ -242,29 +254,38 @@ int main(int argc, char const *argv[])
                 printf("Debes registrar las materias primero.\n");
                 break;
                 
-                }
-            break;
-        case 8:
+            }
 
-               break;
-        
+            printf("---------------------Estudiantes aprobados y reprobados por asignatura------------------------------\n");
+
+            for (int i = 0; i < cont; i++)
+            {
+                for (int j = 0; j < contador; j++)
+                {
+                    if(calificaciones[j][i] >= 7){
+                        Eaprov += 1; 
+                    }
+
+                    if(calificaciones[j][i] < 6){
+                        Ereprov += 1;
+                    }
+                }
+                printf("Asigantura: %s \n", asignaturas[i]);
+                printf("- Estudiantes aprovados: %d \n", Eaprov);
+                printf("- Estudiantes reprobados: %d \n", Ereprov);
+                Eaprov = 0; //Reiniciamos 
+                Ereprov = 0; //Reiniciamos
+                
+            }
+            
+            break;//Fin del caso 7
+        case 8:
+            printf("Gracias...");
+            break; 
+            
         default:
             break;
-        }
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
+        } 
 
         if ((opcion < 1) || (opcion > 8))
         {
@@ -272,14 +293,6 @@ int main(int argc, char const *argv[])
         }
         
     } while (opcion != 8);
-
-
-
-    
-
-
-
-
 
     return 0;
 }
