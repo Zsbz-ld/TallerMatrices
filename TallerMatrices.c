@@ -3,22 +3,23 @@
 int main(int argc, char const *argv[])
 {
     // Datos
-    char estudiantes [5] [20] = {0};
-    char asignaturas [3] [20] = {0};
-    float calificaciones [5] [3] = {0};
+    char estudiantes [5] [20] = {0}; //Arreglo de 5 estudiantes
+    char asignaturas [3] [20] = {0}; //Areglo de 3 materias
+    float calificaciones [5] [3] = {0}; //Arreglo de calificaciones en base a estudiantes y materias
 
-    int cont = 0;
-    float promedioE [5] = {0};
-    float promedioM [3] = {0};
+    int contador=0; //contador que nos ayudara a llevar registro de los estudiantes ingresados
+    int cont = 0; //contador que nos ayudara a llear registro de las materias ingresadas
+    float promedioE [5] = {0}; //Arreglo donde se guardara el promedio de cada estudiante
+    float promedioM [3] = {0}; //Arreglo donde se guardara el promedio de cada materia
 
-    int Eaprov = 0, Ereprov = 0, opcion = 0;
+    int opcion = 0; //Resgistrara la opcion del usuario
+    int Eaprov = 0, Ereprov = 0; //Se guardara la cantidad de estudiantes aprovados o reprobados
 
-    int opcE = 0;
-    int opcM= 0;
-    int contador=0;
-    int inicializador = 0;
-    int inicializador2 = 0;
-    int c;
+    int opcE = 0; //estudiante elegido por el usuario
+    int opcM= 0; //Materia elegida por el usuario
+    int inicializador = 0; //Nos ayuda a saber si ya se ingresaron estudiantes
+    int inicializador2 = 0; //Nos ayuda a saber si ya se ingresaron materias
+    int c; //Se guardara el valor que tenga getchar()
     do
     {
         printf("-----------------------MENU---------------------------------\n");
@@ -34,15 +35,16 @@ int main(int argc, char const *argv[])
             printf("------------------------------------------------------------\n");
             printf(">> ");
     
-        scanf("%d",&opcion);
+        scanf("%d",&opcion); //Leer opcion usuario
+
         switch (opcion)
         {
         case 1: // Ingresar Estudiantes
                 printf("Ingrese el nombre del estudiante %d: \n",contador + 1);
                 while ((c = getchar()) != '\n' && c != EOF); //Usamos este metodo ya que fflush no esta definido por el estandar y no siempre es confiable ni portable
-                fgets(estudiantes[contador],20,stdin);
-                int len = strlen(estudiantes[contador]) - 1;
-                estudiantes[contador][len]='\0';
+                fgets(estudiantes[contador],20,stdin); //Leer estudiante
+                int len = strlen(estudiantes[contador]) - 1; //Encontrar el "\n" leido por fgets
+                estudiantes[contador][len]='\0'; //Remplazar el "\n" por "\0"
 
                 contador++;
                 inicializador++;
@@ -51,29 +53,29 @@ int main(int argc, char const *argv[])
         case 2: // Ingresar Asignatura
                 printf("Ingrese el nombre de la asignatura %d: \n",cont + 1);
                 while ((c = getchar()) != '\n' && c != EOF);
-                fgets(asignaturas[cont],20,stdin);
-                int lan = strlen(asignaturas[cont]) - 1;
-                asignaturas[cont][lan]='\0';
+                fgets(asignaturas[cont],20,stdin); //Leer materia
+                int lan = strlen(asignaturas[cont]) - 1; //Encontrar el "\n"
+                asignaturas[cont][lan]='\0'; //Reemplazar el "\n" por "\0"
                 cont++;
                 inicializador2++;
             break;
         
         case 3: //Ingresar calificaciones por estudiante
-            if ((inicializador == 0) && (inicializador2 == 0 )){
-                printf("Debes registrar estudiantes y materias primero.\n");
+            if ((inicializador == 0) && (inicializador2 == 0 )){ //Mensaje de error, si intenta ingresar calificaciones y no hay estudiantes ni materias
+                printf("Debes registrar estudiantes y materias primero.\n"); 
                 break;
             }
-            else if (inicializador == 0 && inicializador2 != 0){
+            else if (inicializador == 0 && inicializador2 != 0){ //Mensaje de error, si intenta ingresar calificaciones y no hay estudiantes 
                 printf("Debes registrar estudiantes primero.\n");
                 break;
                 
             }
-            else if (inicializador != 0 && inicializador2 == 0) {
+            else if (inicializador != 0 && inicializador2 == 0) { //Mensaje de error, si intenta ingresar calificaciones y no hay materias
                 printf("Debes registrar las materias primero.\n");
                 break;
                 
                 }
-            printf("---------------------Estudiantes------------------------------\n");
+            printf("---------------------Estudiantes------------------------------\n"); //Mostrar estudiantes
             printf("#\t Nombre\t\n");
             for (int i = 0; i < contador; i++)
             {
@@ -82,10 +84,10 @@ int main(int argc, char const *argv[])
             }
             printf("------------------------------------------------------------\n");
 
-
             printf("Seleccione el estudiante a subir notas: \n");
-            scanf("%d", &opcE);
-            printf("---------------------Asignaturas------------------------------\n");
+            scanf("%d", &opcE); //Leer estudiante
+
+            printf("---------------------Asignaturas------------------------------\n"); //Mostrar asignaturas
             printf("#\t Materia\t\n");
             for (int i = 0; i < cont; i++)
             {
@@ -94,40 +96,29 @@ int main(int argc, char const *argv[])
             }
             printf("------------------------------------------------------------\n");
 
-
             printf("Seleccione la asignatura a subir notas: \n");
-            scanf("%d", &opcM);
+            scanf("%d", &opcM); //Leer materia
 
             printf("Ingrese la calificación del estudiante %s, en la asignatura de %s:", estudiantes[opcE-1], asignaturas[opcM-1]);
-            scanf(" %f", &calificaciones [opcE-1][opcM-1]);
+            scanf(" %f", &calificaciones [opcE-1][opcM-1]); //Leer de nota
             
-            /* for (int i = 0; i < 3; i++)
-            {
-                printf("Ingrese la nota de %s del alumno %s: ", asignaturas[i], estudiantes[opcE - 1]);
-                scanf("%f", &calificaciones[opcE - 1][i]);
-            } */
-            
-
-
-
-
             break;
         
         case 4: //Ver promedio por estudiante
-            if ((inicializador == 0) && (inicializador2 == 0 )){
+            if ((inicializador == 0) && (inicializador2 == 0 )){ //Mensaje de error, si intenta ver el promedio y no hay estudiantes ni materias
                 printf("Debes registrar estudiantes y materias primero.\n");
                 break;
             }
-            else if (inicializador == 0 && inicializador2 != 0){
+            else if (inicializador == 0 && inicializador2 != 0){ //Mensaje de error, si intenta ver el promedio y no hay estudiantes 
                 printf("Debes registrar estudiantes primero.\n");
                 break;
                 
             }
-            else if (inicializador != 0 && inicializador2 == 0) {
+            else if (inicializador != 0 && inicializador2 == 0) { //Mensaje de error, si intenta ver el promedio y no hay materias
                 printf("Debes registrar las materias primero.\n");
                 break;
                 }
-            printf("---------------------Estudiantes------------------------------\n");
+            printf("---------------------Estudiantes------------------------------\n"); //Imprimir los estudiantes registrados
             printf("#\t Nombre\t\n");
             for (int i = 0; i < contador; i++)
             {
@@ -137,37 +128,31 @@ int main(int argc, char const *argv[])
             printf("------------------------------------------------------------\n");
 
 
-            printf("Seleccione el estudiante a visualizar promedio: \n");
+            printf("Seleccione el estudiante a visualizar promedio: \n"); //Preguntar el estudiante del cual se desea ver el promedio general
             scanf("%d", &opcE);
 
-            promedioE[opcE-1]= (calificaciones[opcE-1][0]+ calificaciones[opcE-1][1] + calificaciones[opcE-1][2])/cont ;
-            printf("El promedio general del estudiante %s en la/las %d materias, es de: %.2f\n", estudiantes[opcE-1], cont, promedioE[opcE-1]);
+            promedioE[opcE-1]= (calificaciones[opcE-1][0]+ calificaciones[opcE-1][1] + calificaciones[opcE-1][2])/cont ; //Calcular el promedio general
+            printf("El promedio general del estudiante %s en la/las %d materias, es de: %.2f\n", estudiantes[opcE-1], cont, promedioE[opcE-1]); // Mostrar el promedio general
             
+            break; //Fin del caso 4
             
-            
-            
-            
-            
-            
-            break;
-            
-            case 5: //Ver promedio por asignatura
-            if ((inicializador == 0) && (inicializador2 == 0 )){
+        case 5: //Ver promedio por asignatura
+            if ((inicializador == 0) && (inicializador2 == 0 )){ //Mensaje de error, si intenta ver el promedio y no hay estudiantes ni materias
                 printf("Debes registrar estudiantes y materias primero.\n");
                 break;
             }
-            else if (inicializador == 0 && inicializador2 != 0){
+            else if (inicializador == 0 && inicializador2 != 0){ //Mensaje de error, si intenta ver el promedio y no hay estudiantes 
                 printf("Debes registrar estudiantes primero.\n");
                 break;
                 
             }
-            else if (inicializador != 0 && inicializador2 == 0) {
+            else if (inicializador != 0 && inicializador2 == 0) { ////Mensaje de error, si intenta ver el promedio y no hay materias
                 printf("Debes registrar las materias primero.\n");
                 break;
                 
             }
             
-            printf("---------------------Asignaturas------------------------------\n");
+            printf("---------------------Asignaturas------------------------------\n"); //Imprimir y mostrar las asignaturas
             printf("#\t Materia\t\n");
             for (int i = 0; i < cont; i++)
             {
@@ -177,17 +162,15 @@ int main(int argc, char const *argv[])
             printf("------------------------------------------------------------\n");
 
             
-            printf("Seleccione la asignatura a visualizar promedio: \n");
+            printf("Seleccione la asignatura a visualizar promedio: \n"); //Preguntar la asignatura de la cual se desea ver el promedio
             scanf("%d", &opcM);
-            promedioM[opcM-1]=(calificaciones[0][opcM-1]+calificaciones[1][opcM-1]+calificaciones[2][opcM-1]+calificaciones[3][opcM-1]+calificaciones[4][opcM-1])/contador;
+            promedioM[opcM-1]=(calificaciones[0][opcM-1]+calificaciones[1][opcM-1]+calificaciones[2][opcM-1]+calificaciones[3][opcM-1]+calificaciones[4][opcM-1])/contador; //Calcular el promedio de la asignatura
             
-            printf("El promedio general de la materia %s, con %d estudiantes, es de: %.2f\n", asignaturas[opcM-1], contador, promedioM[opcM-1]);
+            printf("El promedio general de la materia %s, con %d estudiantes, es de: %.2f\n", asignaturas[opcM-1], contador, promedioM[opcM-1]); //Imprimir el promedio de la asignatura
             
-            
-
-                
-                 break;
+            break; //Fin del caso 5
         
+
         case 6: //Ver calificacion mas alta y mas baja por estudiante y por asignatura
             if ((inicializador == 0) && (inicializador2 == 0 )){
                 printf("Debes registrar estudiantes y materias primero.\n");
@@ -202,7 +185,28 @@ int main(int argc, char const *argv[])
                 printf("Debes registrar las materias primero.\n");
                 break;
                 
+            }
+
+            //Nota max y min por estudiante
+
+            for (int i = 0; i < contador; i++){
+                float max = calificaciones[i][0];
+                float min = calificaciones[i][0];
+
+                for (int j = 1; j < cont; j++)
+                {
+                    if (calificaciones[i][j] > max) {
+                        max = calificaciones[i][j];
+                    } 
+                    if (calificaciones[i][j] < min) {
+                        min = calificaciones[i][j];
+                    } 
                 }
+                printf(" %s \n -Nota mas alta: %.2f \n -Nota mas baja: %.2f ", estudiantes[i], max, min );
+            }
+            
+
+
 
 
 
@@ -218,7 +222,7 @@ int main(int argc, char const *argv[])
 
 
                 
-            break;
+            break; //fIN del caso 6
         
         case 7: //El numero de estudiantes aprobados y reprobados por asignatura
             if ((inicializador == 0) && (inicializador2 == 0 )){
